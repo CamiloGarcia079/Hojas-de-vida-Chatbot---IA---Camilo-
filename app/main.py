@@ -12,7 +12,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="LangChain + Streamlit + PostgreSQL",
-    page_icon="🐍",
     layout="centered",
 )
 

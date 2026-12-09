@@ -37,4 +37,4 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # 4) La app. Si el puerto 8501 esta ocupado, Streamlit usa el siguiente libre.
 Write-Host "== Abriendo el Analizador de CVs (Ctrl+C para detenerlo)"
-& $vpy -m streamlit run app\intermedio\cv_analyzer\app.py --browser.gatherUsageStats false
+& $vpy -m streamlit run app\intermedio\cv_analyzer\app.py --browser.gatherUsageStats false --theme.primaryColor "#b08a3e"

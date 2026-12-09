@@ -53,6 +53,21 @@ En `ejemplos/` hay dos CV ficticios y una descripción de puesto:
 | `cv_ejemplo_andres_cardenas.pdf` | Diseñador gráfico que está aprendiendo programación: debería salir bajo. |
 | `puesto_backend_junior.txt` | Descripción del puesto para copiar y pegar en la página. |
 
+## Usarlo desde n8n o desde un formulario
+
+El análisis también se puede ejecutar sin la página, con `analizar_cli.py`. Recibe la ruta del CV en PDF y la de un archivo de texto con el puesto, y escribe el resultado como JSON:
+
+```bash
+cd app/intermedio/cv_analyzer
+python analizar_cli.py ejemplos/cv_ejemplo_laura_mendez.pdf ejemplos/puesto_backend_junior.txt
+```
+
+La respuesta trae `ok`, el `modelo` que respondió, el `analisis` completo (los mismos campos de `AnalisisCV`), la `evaluacion_principal` y la `recomendacion_final`. Si algo falla, imprime `{"ok": false, "error": "..."}` y el código de salida es 1, así que un flujo de n8n puede separar los dos casos con un nodo IF.
+
+En n8n se llama con el nodo **Execute Command** (el CV llega como archivo y el puesto como texto guardado en un `.txt`). Con `--modelo` se elige el modelo; sin él se usa Gemini con respaldo, igual que la página. La clave se lee del `.env` de la raíz.
+
+Esto está probado con pruebas automáticas (con un modelo falso). Todavía no lo he conectado a un flujo real de n8n.
+
 ## Cómo funciona por dentro
 
 ```text
@@ -74,6 +89,7 @@ descripción del puesto ───────────────┘
 ```text
 cv_analyzer/
 ├── app.py                      # Punto de entrada de Streamlit
+├── analizar_cli.py             # El mismo análisis desde la terminal, con salida JSON (para n8n)
 ├── requirements.txt            # Librerías mínimas (las usa iniciar.sh)
 ├── pytest.ini
 ├── models/
@@ -179,7 +195,7 @@ cd app/intermedio/cv_analyzer
 python -m pytest
 ```
 
-Son 87 pruebas y ninguna llama al modelo real: usan un modelo falso que responde lo que cada prueba necesita. Revisan el contrato y sus límites, los umbrales (incluido el ejemplo del 65 %), las plantillas (con y sin ejemplos, `n_messages`), la lectura de PDF (vacío, dañado, escaneado, con contraseña), el cambio a `PydanticOutputParser`, el respaldo entre modelos y la interfaz con `AppTest` de Streamlit.
+Son 90 pruebas y ninguna llama al modelo real: usan un modelo falso que responde lo que cada prueba necesita. Revisan el contrato y sus límites, los umbrales (incluido el ejemplo del 65 %), las plantillas (con y sin ejemplos, `n_messages`), la lectura de PDF (vacío, dañado, escaneado, con contraseña), el cambio a `PydanticOutputParser`, el respaldo entre modelos, la interfaz con `AppTest` de Streamlit y el comando para n8n.
 
 ## Limitaciones
 

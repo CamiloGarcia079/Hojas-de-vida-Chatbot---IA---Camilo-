@@ -14,8 +14,8 @@ from utils_chat import extraer_texto, formatear_historial, leer_clave
 load_dotenv()
 
 # Configuración inicial
-st.set_page_config(page_title="Chatbot Básico", page_icon="🤖")
-st.title("🤖 Chatbot Básico con LangChain")
+st.set_page_config(page_title="Chatbot Básico")
+st.title("Chatbot Básico con LangChain")
 st.markdown("Este es un *chatbot de ejemplo* construido con LangChain + Streamlit. ¡Escribe tu mensaje abajo para comenzar!")
 
 with st.sidebar:
@@ -74,7 +74,7 @@ for msg in st.session_state.mensajes:
     with st.chat_message(role):
         st.markdown(msg.content)
 
-if st.button("🗑️ Nueva conversación"):
+if st.button("Nueva conversación"):
     st.session_state.mensajes = []
     st.rerun()
 

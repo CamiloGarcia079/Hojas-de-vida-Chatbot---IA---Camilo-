@@ -19,8 +19,8 @@ from utils_chat import extraer_texto, formatear_historial
 
 load_dotenv()
 
-st.set_page_config(page_title="Chatbot con ChatPromptTemplate", page_icon="🤖")
-st.title("🤖 Chatbot con ChatPromptTemplate")
+st.set_page_config(page_title="Chatbot con ChatPromptTemplate")
+st.title("Chatbot con ChatPromptTemplate")
 
 SISTEMA_POR_PERSONALIDAD = {
     "Útil y amigable": (
@@ -76,7 +76,7 @@ for msg in st.session_state.mensajes:
     with st.chat_message("assistant" if isinstance(msg, AIMessage) else "user"):
         st.markdown(msg.content)
 
-if st.button("🗑️ Nueva conversación"):
+if st.button("Nueva conversación"):
     st.session_state.mensajes = []
     st.rerun()
 

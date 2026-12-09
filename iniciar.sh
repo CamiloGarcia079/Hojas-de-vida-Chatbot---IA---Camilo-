@@ -52,4 +52,4 @@ echo "== Revisando librerías"
 
 # 4) La app. Si el puerto 8501 está ocupado, Streamlit usa el siguiente libre.
 echo "== Abriendo el Analizador de CVs (Ctrl+C para detenerlo)"
-exec "$VPY" -m streamlit run app/intermedio/cv_analyzer/app.py --browser.gatherUsageStats false
+exec "$VPY" -m streamlit run app/intermedio/cv_analyzer/app.py --browser.gatherUsageStats false --theme.primaryColor "#b08a3e"

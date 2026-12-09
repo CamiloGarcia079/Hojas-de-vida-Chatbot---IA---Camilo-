@@ -12,8 +12,8 @@ from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 from modelo_llm import crear_llm, texto
 
-st.set_page_config(page_title="Chatbot con MessagesPlaceholder", page_icon="💬")
-st.title("💬 Chatbot con MessagesPlaceholder")
+st.set_page_config(page_title="Chatbot con MessagesPlaceholder")
+st.title("Chatbot con MessagesPlaceholder")
 
 with st.sidebar:
     temperature = st.slider("Temperatura", 0.0, 1.0, 0.5, 0.1)
@@ -32,7 +32,7 @@ for msg in st.session_state.mensajes:
     with st.chat_message("assistant" if isinstance(msg, AIMessage) else "user"):
         st.markdown(msg.content)
 
-if st.button("🗑️ Nueva conversación"):
+if st.button("Nueva conversación"):
     st.session_state.mensajes = []
     st.rerun()
 

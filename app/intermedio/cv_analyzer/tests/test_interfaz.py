@@ -38,9 +38,9 @@ def _boton(at, texto):
 
 def test_pantalla_inicial():
     at = _abrir()
-    assert at.title[0].value == "📄 Sistema de Evaluación de CVs con IA"
+    assert at.title[0].value == "Sistema de Evaluación de CVs con IA"
     assert [h.value for h in at.header if "Datos" in h.value or "Resultado" in h.value] == [
-        "📋 Datos de Entrada", "📊 Resultado del Análisis",
+        "Datos de Entrada", "Resultado del Análisis",
     ]
     assert "Instrucciones" in at.info[0].value
     assert _boton(at, "Analizar Candidato") and _boton(at, "Limpiar")

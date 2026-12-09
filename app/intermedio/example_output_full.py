@@ -53,8 +53,8 @@ if __name__ == "__main__":
     entrada = "Me encantó la nueva película de acción, tiene efectos especiales increíbles."
     try:
         resultado = chain.invoke({"texto": entrada})
-        print("✅ Análisis exitoso:")
+        print("Análisis exitoso:")
         print(resultado.model_dump_json(indent=2))
         print(f"\nTipo de objeto: {type(resultado).__name__}")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")

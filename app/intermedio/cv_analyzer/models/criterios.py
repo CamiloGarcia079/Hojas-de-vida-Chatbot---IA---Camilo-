@@ -19,25 +19,24 @@ CRITERIOS = (
 
 class Nivel(NamedTuple):
     etiqueta: str
-    icono: str
     tono: str  # "success" | "info" | "warning" | "error": cómo lo pinta la interfaz
 
 
 # Evaluación principal: (mínimo, nivel). Se recorre de mayor a menor.
 _EVALUACION = (
-    (80, Nivel("Excelente", "🟢", "success")),
-    (60, Nivel("Bueno", "🟡", "info")),
-    (40, Nivel("Regular", "🟠", "warning")),
-    (0, Nivel("Bajo", "🔴", "error")),
+    (80, Nivel("Excelente", "success")),
+    (60, Nivel("Bueno", "info")),
+    (40, Nivel("Regular", "warning")),
+    (0, Nivel("Bajo", "error")),
 )
 
 # Recomendación final: (mínimo, nivel, explicación).
 _RECOMENDACION = (
-    (70, Nivel("Candidato recomendado", "✅", "success"),
+    (70, Nivel("Candidato recomendado", "success"),
      "Su perfil cumple con los requisitos principales del puesto."),
-    (50, Nivel("Candidato con potencial", "⚠️", "warning"),
+    (50, Nivel("Candidato con potencial", "warning"),
      "Cumple parte de los requisitos; conviene una entrevista para revisar los vacíos."),
-    (0, Nivel("Candidato no recomendado", "❌", "error"),
+    (0, Nivel("Candidato no recomendado", "error"),
      "Su perfil está lejos de los requisitos principales de este puesto."),
 )
 

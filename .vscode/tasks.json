@@ -14,7 +14,7 @@
     {
       "label": "Run CV Analyzer",
       "type": "shell",
-      "command": "cd app/intermedio/cv_analyzer && streamlit run app.py --server.address=0.0.0.0 --server.port=8501",
+      "command": "cd app/intermedio/cv_analyzer && streamlit run app.py --server.address=0.0.0.0 --server.port=8501 --theme.primaryColor \"#b08a3e\"",
       "problemMatcher": []
     },
     {

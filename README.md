@@ -14,6 +14,7 @@ Autor: Camilo Andrés García Almeida.
 ```text
 app/intermedio/cv_analyzer/
 ├── app.py            # punto de entrada
+├── analizar_cli.py   # el análisis desde la terminal, con salida JSON (para n8n)
 ├── models/           # contrato Pydantic AnalisisCV y criterios
 ├── prompts/          # instrucciones y plantillas
 ├── services/         # PDF, modelo y evaluación
